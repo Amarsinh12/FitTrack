@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Food Counter">
+<meta name="description" content="Daily calorie, protein, carb, fat and fiber counter.">
+<title>Food Counter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <nav class="sitenav"><a href="index.html">Home</a><a href="counter.html" class="active">Food Counter</a></nav>
+  <p class="eyebrow">Daily intake &middot; free logging</p>
+  <h1>Food<br><em>Counter</em></h1>
+  <div class="meta"><span class="tag" id="cdate">Today</span></div>
+</div></div>
+
+<div class="wrap">
+  <div class="sec">
+    <p class="h">Quick add</p>
+    <div class="addrow">
+      <select id="qfood"></select>
+      <input type="number" id="qqty" value="1" min="0" step="0.5" aria-label="Quantity">
+      <button type="button" class="rs dark" id="qadd">Add</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="h">Custom food</p>
+    <div class="customgrid">
+      <input type="text" id="cname" placeholder="Food name">
+      <input type="number" id="ckcal" placeholder="kcal">
+      <input type="number" id="cprot" placeholder="Protein g">
+      <input type="number" id="ccarb" placeholder="Carbs g">
+      <input type="number" id="cfat" placeholder="Fat g">
+      <input type="number" id="cfiber" placeholder="Fiber g">
+      <input type="number" id="cqty" placeholder="Qty" value="1" min="0" step="0.5">
+      <button type="button" class="rs dark" id="cadd">Add</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="h">Today's log</p>
+    <ul class="logl" id="logl"></ul>
+    <p class="mute" id="logempty">Nothing logged yet today.</p>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="in">
+    <div><p class="big" id="tk">0<small> / 2,023 kcal</small></p><p class="lbl">Eaten</p></div>
+    <div class="col"><p class="v" id="tp">0<small> / 100 g</small></p><p class="lbl">Protein</p></div>
+    <div class="meter"><i id="tfill"></i></div>
+    <button type="button" class="rs" id="more">View more &#9662;</button>
+    <button type="button" class="rs" id="reset">Reset</button>
+  </div>
+  <div class="in more-row" id="morerow" style="display:none">
+    <div class="col"><p class="v" id="tc">0<small> g</small></p><p class="lbl">Carbs</p></div>
+    <div class="col"><p class="v" id="tf">0<small> g</small></p><p class="lbl">Fat</p></div>
+    <div class="col"><p class="v" id="tfib">0<small> g</small></p><p class="lbl">Fiber</p></div>
+  </div>
+</div>
+
+<script>
+</script>
+</body>
+</html>

@@ -232,3 +232,23 @@ h1 em{font-style:normal;color:var(--yellow)}
            text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
 .sitenav a:hover{color:#fff}
 .sitenav a.active{color:var(--yellow);border-color:var(--yellow)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.addrow select{flex:1;min-width:180px}
+.addrow input[type=number]{width:70px}
+.customgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+select,input[type=text],input[type=number]{
+  font-family:var(--body);font-size:14px;padding:9px 10px;border:1px solid var(--line);
+  border-radius:3px;background:var(--card);color:var(--ink);width:100%
+}
+.rs.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rs.dark:hover{border-color:var(--yellow);color:var(--yellow)}
+.logl{list-style:none;margin-top:4px}
+.logl li{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);
+         border-radius:3px;padding:9px 12px;margin-bottom:6px;font-size:13px}
+.logl li .ln{flex:1;font-weight:600}
+.logl li .lm{color:var(--mute);font-size:11.5px;margin-left:8px;white-space:nowrap}
+.logl li .lx{margin-left:10px;background:none;border:none;color:var(--mute);
+              font-size:16px;cursor:pointer;line-height:1;padding:2px 6px}
+.logl li .lx:hover{color:#c0392b}
+.mute{font-size:12.5px;color:var(--mute)}
+.more-row{margin-top:8px;padding-top:8px;border-top:1px dashed #333C48}
