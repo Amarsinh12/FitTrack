@@ -214,6 +214,13 @@
     save();render();
   };
 
+  id('more').onclick=function(){
+    var row=id('morerow');
+    var open=row.style.display!=='none';
+    row.style.display=open?'none':'flex';
+    id('more').firstChild.nodeValue=open?'View more ▾':'View less ▴';
+  };
+
   var dt=new Date();
   id('cdate').textContent=dt.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
 
