@@ -70,6 +70,100 @@
 </div>
 
 <script>
+(function(){
+  function all(sel,ctx){return [].slice.call((ctx||document).querySelectorAll(sel));}
+  function id(x){return document.getElementById(x);}
+  function today(){return new Date().toISOString().slice(0,10);}
+  var KEY="wsbp-counter-"+today();
+
+  var state={entries:[]};
+
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function restore(){
+    var raw;try{raw=localStorage.getItem(KEY);}catch(e){}
+    if(!raw)return;
+    try{state=JSON.parse(raw)||{entries:[]};}catch(e){state={entries:[]};}
+    if(!state.entries)state.entries=[];
+  }
+
+  function totals(){
+    var t={k:0,p:0,c:0,f:0,fi:0};
+    state.entries.forEach(function(en){
+      t.k+=en.kcal;t.p+=en.p;t.c+=en.c;t.f+=en.f;t.fi+=en.fi;
+    });
+    return t;
+  }
+
+  function renderLog(){
+    var ul=id('logl');
+    ul.innerHTML='';
+    state.entries.forEach(function(en,i){
+      var li=document.createElement('li');
+      var qtxt=(en.qty&&en.qty!==1)?(' ×'+en.qty):'';
+      li.innerHTML='<span class="ln">'+en.name+qtxt+'</span>'+
+        '<span class="lm">'+Math.round(en.kcal)+' kcal &middot; '+Math.round(en.p)+'g P</span>'+
+        '<button type="button" class="lx" data-i="'+i+'">×</button>';
+      ul.appendChild(li);
+    });
+    id('logempty').style.display=state.entries.length?'none':'block';
+  }
+
+  function renderTotals(){
+    var t=totals();
+    id('tk').firstChild.nodeValue=Math.round(t.k);
+    id('tp').firstChild.nodeValue=Math.round(t.p);
+    id('tc').firstChild.nodeValue=Math.round(t.c);
+    id('tf').firstChild.nodeValue=Math.round(t.f);
+    id('tfib').firstChild.nodeValue=Math.round(t.fi);
+    id('tfill').style.width=Math.min(100,Math.round(t.k/2023*100))+'%';
+  }
+
+  function render(){renderLog();renderTotals();}
+
+  function addEntry(name,kcal,p,c,f,fi,qty){
+    qty=parseFloat(qty);
+    if(isNaN(qty))qty=1;
+    state.entries.push({
+      name:name,qty:qty,
+      kcal:(parseFloat(kcal)||0)*qty,
+      p:(parseFloat(p)||0)*qty,
+      c:(parseFloat(c)||0)*qty,
+      f:(parseFloat(f)||0)*qty,
+      fi:(parseFloat(fi)||0)*qty
+    });
+    save();render();
+  }
+
+  id('cadd').onclick=function(){
+    var name=id('cname').value.trim();
+    if(!name)return;
+    addEntry(name,id('ckcal').value,id('cprot').value,id('ccarb').value,
+              id('cfat').value,id('cfiber').value,id('cqty').value);
+    id('cname').value='';id('ckcal').value='';id('cprot').value='';
+    id('ccarb').value='';id('cfat').value='';id('cfiber').value='';
+    id('cqty').value='1';
+  };
+
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t&&t.nodeType===1&&(' '+t.className+' ').indexOf(' lx ')>-1){
+      var i=parseInt(t.getAttribute('data-i'),10);
+      state.entries.splice(i,1);
+      save();render();
+    }
+  },false);
+
+  id('reset').onclick=function(){
+    state={entries:[]};
+    save();render();
+  };
+
+  var dt=new Date();
+  id('cdate').textContent=dt.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+
+  restore();
+  render();
+})();
 </script>
 </body>
 </html>
