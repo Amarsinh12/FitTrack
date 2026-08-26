@@ -226,3 +226,9 @@ h1 em{font-style:normal;color:var(--yellow)}
 #d7:checked ~ .wrap label[for="d7"] .lab{color:#9AA5B1}
 #d7:checked ~ .wrap #p7{display:block}
 #d7:focus-visible ~ .wrap label[for="d7"]{outline:3px solid var(--cobalt);outline-offset:2px}
+.sitenav{display:flex;gap:16px;margin-bottom:14px}
+.sitenav a{font-family:var(--disp);font-size:12px;letter-spacing:.14em;
+           text-transform:uppercase;font-weight:600;color:#9AA5B1;
+           text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.sitenav a:hover{color:#fff}
+.sitenav a.active{color:var(--yellow);border-color:var(--yellow)}
